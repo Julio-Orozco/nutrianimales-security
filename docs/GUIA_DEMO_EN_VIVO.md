@@ -1,3 +1,184 @@
+# Guía de exposición — Proyecto II (GLPI)
+
+Sigue los pasos en orden. **Di** es lo que puedes contar con tus palabras; **Muestra** es lo que debe verse en pantalla. Duración aproximada: 15 a 20 minutos (la mayor espera es la alerta C3).
+
+## Antes de entrar a clase (hazlo en privado)
+
+Ver las contraseñas (no las proyectes):
+
+```bash
+cd ~/nutrianimales-seguridad && grep -E '^(GLPI_ADMIN_PASSWORD|N8N_OWNER_EMAIL|N8N_OWNER_PASSWORD)=' .env
+```
+
+Comprobar que el archivo está "sano" (debe decir `PermitRootLogin no`):
+
+```bash
+cd ~/nutrianimales-seguridad && grep PermitRootLogin lab/sshd_config
+```
+
+En GLPI revisa que no haya incidentes de sshd abiertos ni Changes aprobados sin resolver. Si queda uno, no saldrá la alerta C2.
+
+Ten abiertas tres cosas: GLPI (http://127.0.0.1:8081, usuario `glpi`), N8N (https://localhost:8443) y Telegram.
+
+## 1. Encender todo
+
+```bash
+cd ~/nutrianimales-seguridad && docker compose up -d --wait
+```
+
+```bash
+cd ~/nutrianimales-seguridad && docker compose ps
+```
+
+**Di:** "Con un solo comando levantamos todo: lo del primer proyecto y ahora GLPI con su base de datos."
+
+Si N8N muestra "502", espera un minuto: todavía está arrancando.
+
+## 2. Entrar a GLPI
+
+**Di:** "El primer proyecto nos avisaba qué estaba pasando. Ahora, además, gestionamos cada problema y dejamos prueba de lo que hicimos."
+
+**Muestra:** el panel de inicio de GLPI.
+
+## 3. Inventario (CMDB)
+
+**Muestra:** Activos → Computadoras → `nutrianimales-srv01` → pestaña de Appliances (puede salir como "Aplicaciones"). Ahí están los 7 contenedores.
+
+**Di:** "No se puede cuidar lo que no está anotado. Aquí está nuestro servidor y todo lo que corre dentro de él."
+
+## 4. Tiempos de atención (SLA)
+
+**Muestra:** Configuración → Niveles de servicio → SLM NutriAnimales → SLA Crítico 1h.
+
+**Di:** "Un SLA es el plazo para resolver algo. Lo crítico tiene una hora; también definimos 4, 8 y 24 horas."
+
+## 5. API
+
+**Muestra:** Configuración → General → API, y el token del usuario `glpi` (sin revelarlo completo).
+
+**Di:** "Esta es la puerta por donde N8N habla con GLPI. Está protegida con claves que no se suben al repositorio."
+
+## 6. El flujo en N8N
+
+**Muestra:** el flujo "Nutri G1".
+
+**Di:** "Funciona en cuatro pasos: detecta, decide, gestiona y avisa."
+
+## 7. Cambio no autorizado
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^PermitRootLogin no/PermitRootLogin yes/' lab/sshd_config && grep PermitRootLogin lab/sshd_config
+```
+
+```bash
+cd ~/nutrianimales-seguridad && bash scripts/hash_sshd.sh
+```
+
+**Di:** "Alguien permitió entrar como administrador sin pedir permiso. El script saca una huella del archivo; si el archivo cambia, la huella cambia. Trabajamos con una copia de práctica para no tocar el equipo real."
+
+**Muestra:** las alertas C1 y C2 en Telegram.
+
+## 8. El incidente se creó solo
+
+**Muestra:** Asistencia → Peticiones/Tickets → el más reciente: título, huella en la descripción, prioridad, SLA y fecha de apertura.
+
+**Di:** "Nadie escribió este ticket. Se creó solo, con su plazo de una hora."
+
+## 9. No había permiso (C2)
+
+**Muestra:** Asistencia → Cambios: no hay un cambio aprobado para esto.
+
+**Di:** "Por eso llegó la segunda alerta: el cambio se hizo sin autorización."
+
+## 10. Pedir y aprobar el cambio
+
+En Asistencia → Cambios → **+ Añadir**:
+
+- Título: `Revertir PermitRootLogin en sshd_config`
+- Categoría: `Seguridad - Cambio de configuración`
+- En la parte de planes, el plan de reversión: `Volver a PermitRootLogin no y ejecutar el script`
+- Guarda. En la pestaña **Aprobaciones**, envía la solicitud al usuario `glpi` y apruébala.
+
+**Di:** "Antes de tocar la configuración, queda por escrito quién lo aprobó, cuándo y cómo se devuelve."
+
+## 11. Revertir y cierre automático
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^PermitRootLogin yes/PermitRootLogin no/' lab/sshd_config && grep PermitRootLogin lab/sshd_config
+```
+
+```bash
+cd ~/nutrianimales-seguridad && bash scripts/hash_sshd.sh
+```
+
+**Muestra:** el aviso de cierre en Telegram y el ticket en estado "Cerrado".
+
+**Di:** "La huella volvió a la normal, así que el sistema cerró el incidente solo."
+
+**No olvides:** en el Change, agrega una solución ("Cambio ejecutado") para que quede **Resuelto**.
+
+## 12. El problema y su causa
+
+**Muestra:** Asistencia → Problemas → el más reciente, su causa raíz y el ticket vinculado.
+
+**Di:** "El incidente es lo que pasó; el problema explica por qué pasó, para que no se repita."
+
+## 13. Alerta C3 (incidente que se pasa de tiempo)
+
+No vamos a esperar una hora, así que bajamos el plazo a 1 minuto (tarda unos 2 minutos en aplicarse):
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^SLA_CRITICO_MIN=.*/SLA_CRITICO_MIN=1/' .env && bash scripts/n8n-configurar.sh
+```
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^PermitRootLogin no/PermitRootLogin yes/' lab/sshd_config && bash scripts/hash_sshd.sh
+```
+
+La alerta C3 llega en unos 5 minutos como máximo. Mientras, explica la auditoría (paso 14).
+
+**Di:** "Bajamos el plazo solo para la demostración. En la práctica es de una hora."
+
+Cuando llegue, dejamos todo como estaba:
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^PermitRootLogin yes/PermitRootLogin no/' lab/sshd_config && bash scripts/hash_sshd.sh
+```
+
+```bash
+cd ~/nutrianimales-seguridad && sed -i 's/^SLA_CRITICO_MIN=.*/SLA_CRITICO_MIN=60/' .env && bash scripts/n8n-configurar.sh
+```
+
+## 14. Auditoría
+
+**Muestra:** los tickets **NC-01** y **NC-02** con su pestaña de tareas.
+
+**Di:** "Revisamos nuestro propio trabajo y encontramos dos fallos: el incidente no tenía responsable y una alerta calculaba mal el tiempo. Los dos quedaron anotados con su corrección."
+
+## 15. Línea de tiempo y cierre
+
+**Muestra:** el incidente del paso 8, bajando por su historial: creación, cambio relacionado y cierre, cada uno con su hora.
+
+**Di:** "En resumen: detecta, decide, gestiona y notifica. Y todo queda como prueba en GLPI."
+
+## 16. Apagar
+
+```bash
+cd ~/nutrianimales-seguridad && docker compose stop
+```
+
+Usa `stop`. **Nunca `down -v`**: borraría los datos de GLPI.
+
+## Si algo falla
+
+| Qué pasa | Qué hacer |
+|---|---|
+| N8N muestra 502 | Esperar un minuto. |
+| No llega C1/C2 | Revisa que no haya un incidente abierto (revierte y corre el script) ni un Change aprobado sin resolver. |
+| Docker habla de una red `nutrianimales-seguridad_nutrianimales-net` | `docker network rm nutrianimales-seguridad_nutrianimales-net` y vuelve a encender. |
+
+---
+
 # Guía de ejecución en vivo — NutriAnimales S.A. (BCD 9220)
 
 Todo se ejecuta desde la computadora de Julio (Ubuntu en WSL), en la raíz del repositorio,

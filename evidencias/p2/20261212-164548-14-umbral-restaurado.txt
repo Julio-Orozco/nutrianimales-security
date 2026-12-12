@@ -1,0 +1,33 @@
+# Fecha: 2026-12-12T16:45:48-06:00
+# Comando: bash scripts/n8n-configurar.sh
+
+==> Esperando n8n en https://localhost:8443
+==> Iniciando sesión como ti@nutrianimales.test
+==> Credenciales cifradas en n8n (valores tomados de .env)
+    monitor_db=KF1NCqbzTTTHq4K2 agente_ia=1HPjRYMkmQuIJNEh telegram=fO0eIEqzo2fJFjwM groq=JeDdKwdxavuO6JLC
+==> Preparando 19 flujos (chat de alertas -5513672600; chats del bot [-5513672600])
+==> Actualizando y publicando (activando) los 19 flujos
+
+ACTIVO  	Nutri B0 — Bot Telegram (gerencia) con filtro SQL y Groq
+ACTIVO  	Nutri D1 — DELETE masivo sin WHERE en tabla crítica
+ACTIVO  	Nutri D2 — Crecimiento anormal de tabla
+ACTIVO  	Nutri D3 — Backup obsoleto, sin respaldo reciente
+ACTIVO  	Nutri D4 — Duplicados en tablas críticas
+ACTIVO  	Nutri D5 — Deadlock o transacción bloqueada
+ACTIVO  	Nutri D6 — UPDATE masivo sin WHERE, modificación silenciosa
+ACTIVO  	Nutri D7 — Exfiltración, SELECT masivo en tabla sensible
+ACTIVO  	Nutri G1 — Cambios de sshd_config con GLPI (C1, C2, C3)
+ACTIVO  	Nutri H1 — Puerto abierto o regla UFW modificada
+ACTIVO  	Nutri H2 — pg_hba.conf o postgresql.conf modificado
+ACTIVO  	Nutri H3 — GRANT de permisos a usuario agente_ia
+ACTIVO  	Nutri H4 — Conexión desde IP fuera de red Docker
+ACTIVO  	Nutri H5 — SSL desactivado o autenticación MD5
+ACTIVO  	Nutri R1 — Consulta lenta
+ACTIVO  	Nutri R2 — Saturación de conexiones activas
+ACTIVO  	Nutri R3 — Conexión en horario no laboral
+ACTIVO  	Nutri R4 — Intentos de autenticación fallidos
+ACTIVO  	Nutri R5 — Cambio en parámetros de postgresql.conf
+
+Flujos Nutri activos: 19 / 19
+
+# Código de salida: 0

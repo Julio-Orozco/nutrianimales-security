@@ -1,0 +1,7 @@
+# Fecha: 2026-12-12T16:37:51-06:00
+# Comando: bash -c sed -i "s/^PermitRootLogin no/PermitRootLogin yes/" lab/sshd_config && bash scripts/hash_sshd.sh
+
+{"hash_sshd":"adfa06a93472b4343ced7a71a9ba953f6b28f3e8508342904d47c1ec8d74110f","timestamp":"2026-12-12T22:37:51Z","host":"nutrianimales-srv01"}
+{"message":"Workflow was started"}
+
+# Código de salida: 0

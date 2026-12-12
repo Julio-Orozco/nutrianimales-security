@@ -1,0 +1,6 @@
+# Fecha: 2026-12-12T16:27:08-06:00
+# Comando: curl -s -o /dev/null -w HTTP %{http_code}\n http://127.0.0.1:8081/
+
+HTTP 200
+
+# Código de salida: 0

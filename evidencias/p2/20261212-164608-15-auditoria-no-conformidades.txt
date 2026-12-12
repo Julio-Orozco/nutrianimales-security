@@ -1,0 +1,28 @@
+# Fecha: 2026-12-12T16:46:08-06:00
+# Comando: bash scripts/glpi-configurar.sh --auditoria
+
+==> SLM y SLA (SLA crítico de 1 hora)
+  = SLM 'SLM NutriAnimales' ya existe (id 1)
+  = SLA 'SLA Crítico 1h' ya existe (id 1)
+  = SLA 'SLA Alto 4h' ya existe (id 2)
+  = SLA 'SLA Medio 8h' ya existe (id 3)
+  = SLA 'SLA Bajo 24h' ya existe (id 4)
+==> Categoría ITIL
+  = ITILCategory 'Seguridad - Cambio de configuración' ya existe (id 1)
+==> CMDB: servidor y contenedores
+  = Computer 'nutrianimales-srv01' ya existe (id 1)
+  = Appliance 'nutrianimales_db' ya existe (id 1)
+  = Appliance 'nutrianimales_n8n' ya existe (id 2)
+  = Appliance 'nutrianimales_nginx' ya existe (id 3)
+  = Appliance 'nutrianimales_pgadmin' ya existe (id 4)
+  = Appliance 'nutrianimales_filebeat' ya existe (id 5)
+  = Appliance 'nutrianimales_glpi' ya existe (id 6)
+  = Appliance 'nutrianimales_glpi_db' ya existe (id 7)
+==> Regla de negocio: categoría -> SLA crítico
+==> Auditoría interna: no conformidades y acciones correctivas
+  + ITILCategory 'Auditoría - No conformidad' creado (id 2)
+  + Ticket 'NC-01 Incidente automático sin solicitante ni técnico asignado (A.5.26)' creado (id 3)
+  + Ticket 'NC-02 Alerta C3 inexacta por desfase de zona horaria (A.8.9 / A.5.26)' creado (id 4)
+OK  SLM=1 SLA_C=1 CAT=1 SRV=1
+
+# Código de salida: 0

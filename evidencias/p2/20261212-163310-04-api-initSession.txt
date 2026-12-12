@@ -1,0 +1,6 @@
+# Fecha: 2026-12-12T16:33:10-06:00
+# Comando: bash -c curl -s -H "App-Token: $GLPI_APP_TOKEN" -H "Authorization: user_token $GLPI_USER_TOKEN" http://127.0.0.1:8081/apirest.php/initSession | cut -c1-80
+
+{"session_token":"T202eGRnTGFzZm5CVUFmMnhiSDcrNUdCY0U5VStFYmlXS0VCREdUNkZGeWdESl
+
+# Código de salida: 0

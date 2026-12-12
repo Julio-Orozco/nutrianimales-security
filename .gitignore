@@ -11,3 +11,6 @@ infra/certs/server.key
 infra/postgres-tls/
 infra/postgres-logs/
 *.antes-tls*
+
+!evidencias/p2/
+proyecto2-nutrianimales.zip
