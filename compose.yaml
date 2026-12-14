@@ -113,6 +113,42 @@ services:
       - nutrianimales-net
     command: filebeat -e -strict.perms=false -E path.data=/tmp/filebeat
 
+  # --- Proyecto II: GLPI (ITSM + CMDB) ---
+  glpi-db:
+    image: mariadb:10.11
+    container_name: nutrianimales_glpi_db
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${GLPI_DB_ROOT_PASSWORD:?Set GLPI_DB_ROOT_PASSWORD in .env}
+      - MARIADB_DATABASE=glpi
+      - MARIADB_USER=glpi
+      - MARIADB_PASSWORD=${GLPI_DB_PASSWORD:?Set GLPI_DB_PASSWORD in .env}
+    volumes:
+      - glpi_db_data:/var/lib/mysql
+    networks:
+      - nutrianimales-net
+    healthcheck:
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  glpi:
+    image: diouxx/glpi:latest
+    container_name: nutrianimales_glpi
+    restart: unless-stopped
+    environment:
+      - TIMEZONE=America/Costa_Rica
+    ports:
+      - "127.0.0.1:${GLPI_PORT:-8081}:80"
+    volumes:
+      - glpi_data:/var/www/html/glpi
+    networks:
+      - nutrianimales-net
+    depends_on:
+      glpi-db:
+        condition: service_healthy
+
 networks:
   nutrianimales-net:
     name: nutrianimales-net
@@ -121,3 +157,5 @@ networks:
 volumes:
   pgdata:
   n8n_data:
+  glpi_db_data:
+  glpi_data:

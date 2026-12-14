@@ -3,7 +3,7 @@
 #   1. Crea la cuenta propietaria si la instancia es nueva (N8N_OWNER_EMAIL/PASSWORD).
 #   2. Crea/actualiza las 4 credenciales cifradas (Postgres monitor_db y agente_ia,
 #      Telegram y Groq) con los valores de .env.
-#   3. Importa los 18 flujos de n8n/workflows (17 alertas + bot B0), reemplaza los
+#   3. Importa los 19 flujos de n8n/workflows (17 alertas + bot B0), reemplaza los
 #      marcadores __CRED_*__ / __TELEGRAM_*__ y los deja publicados (activos).
 #   4. Reinicia n8n y verifica que todos queden activos.
 #
@@ -13,12 +13,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-for v in N8N_OWNER_EMAIL N8N_OWNER_PASSWORD TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID GROQ_API_KEY MONITOR_PASSWORD AGENTE_IA_PASSWORD; do
+for v in GLPI_APP_TOKEN GLPI_USER_TOKEN N8N_OWNER_EMAIL N8N_OWNER_PASSWORD TELEGRAM_BOT_TOKEN TELEGRAM_CHAT_ID GROQ_API_KEY MONITOR_PASSWORD AGENTE_IA_PASSWORD; do
   val=$(grep -E "^${v}=" .env | head -1 | cut -d= -f2- || true)
   [ -n "$val" ] || { echo "Falta $v en .env" >&2; exit 1; }
   printf -v "$v" '%s' "$val"
 done
 TELEGRAM_CHATS_EXTRA=$(grep -E '^TELEGRAM_CHATS_EXTRA=' .env | cut -d= -f2- || true)
+SLA_CRITICO_MIN=$(grep -E "^SLA_CRITICO_MIN=" .env | cut -d= -f2- || true); SLA_CRITICO_MIN=${SLA_CRITICO_MIN:-60}
 
 BASE=https://localhost:8443
 TMP=.runtime/n8n-config
@@ -75,13 +76,13 @@ if [ "${1:-}" = "--credenciales" ]; then
 fi
 
 CHATS="[$TELEGRAM_CHAT_ID${TELEGRAM_CHATS_EXTRA:+,$TELEGRAM_CHATS_EXTRA}]"
-echo "==> Preparando 18 flujos (chat de alertas $TELEGRAM_CHAT_ID; chats del bot $CHATS)"
+echo "==> Preparando 19 flujos (chat de alertas $TELEGRAM_CHAT_ID; chats del bot $CHATS)"
 mkdir -p "$TMP/flujos"
 for f in n8n/workflows/*.json; do
   sed -e "s|__CRED_MONITOR__|$CRED_MONITOR|g" -e "s|__CRED_AGENTE__|$CRED_AGENTE|g" \
       -e "s|__CRED_TELEGRAM__|$CRED_TELEGRAM|g" -e "s|__CRED_GROQ__|$CRED_GROQ|g" \
       -e "s|__TELEGRAM_CHAT_ID__|$TELEGRAM_CHAT_ID|g" -e "s|__TELEGRAM_BOT_TOKEN__|$TELEGRAM_BOT_TOKEN|g" \
-      -e "s|__TELEGRAM_CHATS_PERMITIDOS__|$CHATS|g" "$f" > "$TMP/flujos/$(basename "$f")"
+      -e "s|__TELEGRAM_CHATS_PERMITIDOS__|$CHATS|g" -e "s|__GLPI_APP_TOKEN__|$GLPI_APP_TOKEN|g" -e "s|__GLPI_USER_TOKEN__|$GLPI_USER_TOKEN|g" -e "s|__SLA_CRITICO_MIN__|$SLA_CRITICO_MIN|g" "$f" > "$TMP/flujos/$(basename "$f")"
 done
 if grep -l '__[A-Z_]*__' "$TMP"/flujos/*.json; then echo "Quedaron marcadores sin reemplazar" >&2; exit 1; fi
 
@@ -108,7 +109,7 @@ if ls "$TMP"/nuevos/*.json >/dev/null 2>&1; then
       '{emailOrLdapLoginId:$e, password:$p}')" >/dev/null
 fi
 
-echo "==> Actualizando y publicando (activando) los 18 flujos"
+echo "==> Actualizando y publicando (activando) los 19 flujos"
 for f in "$TMP"/flujos/*.json; do
   id=$(jq -r '.id' "$f")
   actual=$(api "$BASE/rest/workflows/$id")
@@ -124,5 +125,5 @@ echo
 api "$BASE/rest/workflows" | jq -r '.data[] | select(.name|startswith("Nutri ")) | [(if .active then "ACTIVO  " else "inactivo" end), .name] | @tsv' | sort -k2
 TOTAL=$(api "$BASE/rest/workflows" | jq '[.data[] | select((.name|startswith("Nutri ")) and .active)] | length')
 echo
-echo "Flujos Nutri activos: $TOTAL / 18"
-[ "$TOTAL" -eq 18 ] || { echo "ATENCIÓN: no todos los flujos quedaron activos" >&2; exit 1; }
+echo "Flujos Nutri activos: $TOTAL / 19"
+[ "$TOTAL" -eq 19 ] || { echo "ATENCIÓN: no todos los flujos quedaron activos" >&2; exit 1; }

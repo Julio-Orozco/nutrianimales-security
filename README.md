@@ -107,3 +107,46 @@ docker compose stop
 ```
 
 `docker compose down` elimina contenedores y red, pero conserva los volúmenes. No agregues `-v` salvo que quieras borrar deliberadamente la base y los datos persistidos.
+
+---
+
+## Proyecto II — GLPI (ITSM + CMDB + ISO/IEC 27001)
+
+GLPI se agrega al mismo `compose.yaml` (servicios `glpi` y `glpi-db`). Rama: `proyecto-2/glpi-itsm`. Todo comando relevante deja evidencia con hora en `evidencias/p2/` (`scripts/evidencia.sh`).
+
+### Instalación
+
+```bash
+cp -n .env.example .env   # completar valores; GLPI_DB_* se generan con openssl rand -hex 16
+docker compose up -d --wait
+```
+
+GLPI descarga su código en el primer arranque (unos minutos). Luego instálalo por consola y entra a <http://127.0.0.1:8081>:
+
+```bash
+set -a; . ./.env; set +a
+docker exec -u www-data nutrianimales_glpi php /var/www/html/glpi/bin/console db:install \
+  --db-host=glpi-db --db-name=glpi --db-user=glpi --db-password="$GLPI_DB_PASSWORD" --default-language=es_ES --no-interaction --force
+docker exec -u www-data nutrianimales_glpi php /var/www/html/glpi/bin/console user:reset_password glpi --password="$GLPI_ADMIN_PASSWORD" --no-interaction
+```
+
+### API REST y configuración
+
+Habilita la API en GLPI (Configuración → General → API) o por BD (`enable_api=1`, `enable_api_login_credentials=1`), crea el App-Token y el token del usuario `glpi` y guárdalos en `.env` como `GLPI_APP_TOKEN` y `GLPI_USER_TOKEN`. Después:
+
+```bash
+bash scripts/glpi-configurar.sh      # SLA, categoría, CMDB (servidor + contenedores), regla de SLA
+bash scripts/n8n-configurar.sh       # importa y activa los 19 flujos (G1 = cambios de sshd_config)
+```
+
+### Ejecutar el ciclo
+
+```bash
+bash scripts/hash_sshd.sh            # línea base; luego editar lab/sshd_config y repetir
+bash scripts/glpi-configurar.sh --auditoria   # no conformidades y acciones correctivas
+bash scripts/empaquetar-zip.sh       # genera el ZIP de entrega con los nombres del profesor
+```
+
+Documentos: `docs/01`–`05` (documento base, política de cambios, riesgos, SoA, auditoría) e informe `docs/06_informe_proyecto2.docx`.
+
+Guía para la exposición: [docs/GUIA_EXPOSICION_P2.md](docs/GUIA_EXPOSICION_P2.md).

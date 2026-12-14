@@ -1,0 +1,8 @@
+# Fecha: 2026-12-12T16:37:13-06:00
+# Comando: bash -c cp /tmp/claude-1000/-home-julio-nutrianimales-seguridad/3feabbf1-c6d4-4191-a270-54c333821b48/scratchpad/sshd_config.base lab/sshd_config && grep PermitRootLogin lab/sshd_config && bash scripts/hash_sshd.sh
+
+PermitRootLogin no
+{"hash_sshd":"90c2910a04e196a02e302d9432d612d4d5bfefbd6b7185ae95589c43520b57be","timestamp":"2026-12-12T22:37:13Z","host":"nutrianimales-srv01"}
+{"message":"Workflow was started"}
+
+# Código de salida: 0

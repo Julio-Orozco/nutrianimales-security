@@ -1,0 +1,45 @@
+# Fecha: 2026-12-12T16:20:17-06:00
+# Comando: docker compose up -d --wait
+
+ Volume nutrianimales-seguridad_glpi_db_data Creating 
+ Volume nutrianimales-seguridad_glpi_db_data Created 
+ Volume nutrianimales-seguridad_glpi_data Creating 
+ Volume nutrianimales-seguridad_glpi_data Created 
+ Container nutrianimales_glpi_db Creating 
+ Container nutrianimales_glpi_db Created 
+ Container nutrianimales_glpi Creating 
+ Container nutrianimales_glpi Created 
+ Container nutrianimales_pgadmin Starting 
+ Container nutrianimales_db Starting 
+ Container nutrianimales_glpi_db Starting 
+ Container nutrianimales_filebeat Starting 
+ Container nutrianimales_db Started 
+ Container nutrianimales_filebeat Started 
+ Container nutrianimales_glpi_db Started 
+ Container nutrianimales_glpi_db Waiting 
+ Container nutrianimales_db Waiting 
+ Container nutrianimales_pgadmin Started 
+ Container nutrianimales_db Healthy 
+ Container nutrianimales_n8n Starting 
+ Container nutrianimales_n8n Started 
+ Container nutrianimales_nginx Starting 
+ Container nutrianimales_nginx Started 
+ Container nutrianimales_glpi_db Healthy 
+ Container nutrianimales_glpi Starting 
+ Container nutrianimales_glpi Started 
+ Container nutrianimales_glpi Waiting 
+ Container nutrianimales_db Waiting 
+ Container nutrianimales_n8n Waiting 
+ Container nutrianimales_nginx Waiting 
+ Container nutrianimales_pgadmin Waiting 
+ Container nutrianimales_filebeat Waiting 
+ Container nutrianimales_glpi_db Waiting 
+ Container nutrianimales_glpi_db Healthy 
+ Container nutrianimales_filebeat Healthy 
+ Container nutrianimales_nginx Healthy 
+ Container nutrianimales_pgadmin Healthy 
+ Container nutrianimales_db Healthy 
+ Container nutrianimales_n8n Healthy 
+ Container nutrianimales_glpi Healthy 
+
+# Código de salida: 0

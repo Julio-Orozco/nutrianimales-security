@@ -1,0 +1,25 @@
+# Fecha: 2026-12-12T16:33:30-06:00
+# Comando: bash scripts/glpi-configurar.sh
+
+==> SLM y SLA (SLA crítico de 1 hora)
+  + SLM 'SLM NutriAnimales' creado (id 1)
+  + SLA 'SLA Crítico 1h' creado (id 1)
+  + SLA 'SLA Alto 4h' creado (id 2)
+  + SLA 'SLA Medio 8h' creado (id 3)
+  + SLA 'SLA Bajo 24h' creado (id 4)
+==> Categoría ITIL
+  + ITILCategory 'Seguridad - Cambio de configuración' creado (id 1)
+==> CMDB: servidor y contenedores
+  + Computer 'nutrianimales-srv01' creado (id 1)
+  + Appliance 'nutrianimales_db' creado (id 1)
+  + Appliance 'nutrianimales_n8n' creado (id 2)
+  + Appliance 'nutrianimales_nginx' creado (id 3)
+  + Appliance 'nutrianimales_pgadmin' creado (id 4)
+  + Appliance 'nutrianimales_filebeat' creado (id 5)
+  + Appliance 'nutrianimales_glpi' creado (id 6)
+  + Appliance 'nutrianimales_glpi_db' creado (id 7)
+==> Regla de negocio: categoría -> SLA crítico
+  + regla 96
+OK  SLM=1 SLA_C=1 CAT=1 SRV=1
+
+# Código de salida: 0
