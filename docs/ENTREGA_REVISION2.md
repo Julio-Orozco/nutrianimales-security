@@ -89,7 +89,7 @@ No se duplicaron datos ni se recrearon triggers; los clientes siguen en 1.500.
 | `scripts/capturas-ab.sh` | Nuevo | Una orden por cada captura obligatoria (A1–A12, B1–B4, N8N). |
 | `infra/postgresql.conf` | `log_file_mode = 0600` | A10. |
 | Volúmenes (en caliente) | `chmod 700` en `/var/log/postgresql` y `/home/node/.n8n`; logs a 600 | A10. |
-| `README.md`, `docs/CUMPLIMIENTO.md`, `docs/COMANDOS.md`, `docs/INFORME.md`, `docs/ESTADO_ACTUAL.md`, `docs/VERIFICACION.md`, `docs/EVIDENCIAS.md`, `docs/EXPOSICION.md`, `docs/ARQUITECTURA.md`, `docs/DEPENDENCIAS.md`, `evidencias/RESULTADOS_AB.md` | Se sustituyeron las afirmaciones «n8n 502» por los resultados reales; se agregaron la sección A.5 (problemas y soluciones), B.6 y los resultados de la revisión 2 | Documentación coherente con lo verificado. |
+| `README.md`, `docs/CUMPLIMIENTO.md`, `docs/COMANDOS.md`, `docs/INFORME.md`, `docs/VERIFICACION.md`, `docs/EVIDENCIAS.md`, `docs/ARQUITECTURA.md`, `docs/DEPENDENCIAS.md`, `evidencias/RESULTADOS_AB.md` | Se sustituyeron las afirmaciones «n8n 502» por los resultados reales; se agregaron la sección A.5 (problemas y soluciones), B.6 y los resultados de la revisión 2 | Documentación coherente con lo verificado. |
 
 No se modificaron `nginx.conf`, `pg_hba.conf`, los certificados, los SQL 01–05, `demo-audit.sql`, `filebeat.yml` ni los flujos JSON.
 

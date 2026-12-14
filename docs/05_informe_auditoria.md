@@ -27,7 +27,7 @@ Se verificó que el cambio aprobado y el cierre del incidente quedaron documenta
 
 - **Hallazgo:** el incidente #1 creado por N8N no tenía solicitante ni técnico asignado; nadie quedaba designado como responsable de la respuesta.
 - **Registro en GLPI:** ticket #3 (categoría "Auditoría - No conformidad").
-- **Acción correctiva:** el flujo G1 asigna ahora solicitante y técnico al crear el incidente (`_users_id_requester` y `_users_id_assign`). Se verifica en la próxima simulación. Registrada como tarea del ticket #3.
+- **Acción correctiva:** el flujo G1 asigna ahora solicitante y técnico al crear el incidente (`_users_id_requester` y `_users_id_assign`). Se verificó en el incidente #7 (13 de diciembre), que se creó con solicitante y técnico. Registrada como tarea del ticket #3.
 
 ## NC-02 — Alerta C3 inexacta por zona horaria (A.8.9 / A.5.26)
 
