@@ -3,7 +3,7 @@ title: "Documento base del SGSI — NutriAnimales S.A."
 subtitle: "Proyecto II · BCD 9220 · LEAD University · III cuatrimestre 2026"
 ---
 
-**Versión:** 1.1 · **Fecha:** 12 de diciembre de 2026 · **Integrantes:** [completar integrantes del grupo]
+**Versión:** 1.1 · **Fecha:** 12 de diciembre de 2026 · **Integrantes:** Julio Gutiérrez Orozco, María José Miranda López, Rubén Guevara Hernández, Jafet Rojas Carranza, Dayan Abarca Brenes
 
 # 1. Propósito
 

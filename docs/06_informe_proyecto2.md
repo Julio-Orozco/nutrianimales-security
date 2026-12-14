@@ -12,7 +12,7 @@ subtitle: "Proyecto de Investigación Aplicada II"
 | **Periodo** | III cuatrimestre 2026 |
 | **Empresa ficticia** | NutriAnimales S.A. |
 | **Profesor** | MSc. Joshua Vargas Salas |
-| **Integrantes** | [completar integrantes] |
+| **Integrantes** | Julio Gutiérrez Orozco, María José Miranda López, Rubén Guevara Hernández, Jafet Rojas Carranza, Dayan Abarca Brenes |
 | **Fecha de entrega** | 14 de diciembre de 2026 |
 | **Repositorio** | `nutrianimales-security`, rama `proyecto-2/glpi-itsm` |
 

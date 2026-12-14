@@ -148,3 +148,5 @@ bash scripts/empaquetar-zip.sh       # genera el ZIP de entrega con los nombres 
 ```
 
 Documentos: `docs/01`–`05` (documento base, política de cambios, riesgos, SoA, auditoría) e informe `docs/06_informe_proyecto2.docx`.
+
+Guía para la exposición: [docs/GUIA_EXPOSICION_P2.md](docs/GUIA_EXPOSICION_P2.md).

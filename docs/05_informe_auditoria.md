@@ -3,7 +3,7 @@ title: "Informe de auditoría interna — NutriAnimales S.A."
 subtitle: "Proyecto II · Revisión del ciclo de remediación de sshd_config"
 ---
 
-**Fecha:** 12 de diciembre de 2026 · **Auditores:** [completar integrantes] · **Norma de referencia:** ISO/IEC 27001:2022 (A.5.9, A.5.26, A.8.9, A.8.32)
+**Fecha:** 12 de diciembre de 2026 · **Auditores:** Julio Gutiérrez Orozco, María José Miranda López, Rubén Guevara Hernández, Jafet Rojas Carranza, Dayan Abarca Brenes · **Norma de referencia:** ISO/IEC 27001:2022 (A.5.9, A.5.26, A.8.9, A.8.32)
 
 # 1. Objetivo y alcance
 
